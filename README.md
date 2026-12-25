@@ -65,6 +65,42 @@ Every remedy creates new objects next to the original. Selecting more than
 two curves lofts them in order as a chain of strips, leaving all of them
 selected with the first strip active.
 
+## Panels from sections (hulls, fuselages)
+
+**Panels from Sections** covers a whole body with foldable panels that follow
+its cross-sections, instead of one strip between two rails. The result is one
+mesh with seams between the panels, ready for Blender's Export Paper Model.
+
+1. In Edit Mode, select the edges of the sections (ribs, frames): two or more
+   open edge chains, in any order. In Object Mode, select section curves.
+2. Run **Panels from Sections** (Mino tab, or the right-click menu).
+3. Set the tolerance in the Adjust Last Operation panel, then unfold the new
+   object with Export Paper Model.
+
+All sizes are millimetres on the paper. The scale comes from the Paper Model
+add-on when it is on.
+
+- Tolerance: largest distance between a section and the folded panel. Smaller
+  gives more folds.
+- Skip Sections Within: leave out sections that their neighbours already
+  describe this closely, for fewer and longer panels. 0 keeps every section;
+  to have an effect it must be larger than Tolerance. Sections whose edges are
+  all marked Seam are never left out.
+- Longest Panel: do not skip a section when the panel would get longer than
+  this, so that it still fits the page.
+- Narrowest Strip: avoid narrower strips between folds where possible.
+- Fair Folds: keep fold lines from wandering between sections, so the body
+  looks smooth. 0 turns it off.
+- Knuckle Angle: corners sharper than this become folds that run the whole
+  length, when every section has equally many. Mark an edge line that crosses
+  the sections **Sharp** to make any line, such as a waterline, a fold.
+- Mirror: the sections are halves; build whole panels across the mirror
+  plane. This is on by itself when the object has a Mirror modifier, which
+  Export Paper Model ignores.
+
+Every face stays below the flatness limit of Export Paper Model. A strip that
+cannot is split into two triangles and reported.
+
 ## Develop
 
     uv sync
@@ -72,4 +108,5 @@ selected with the first strip active.
     uv run python tools/viewer/export_cases.py
     open tools/viewer/index.html
 
-Design: `docs/superpowers/specs/2026-09-03-devloft-poc-design.md`.
+Design: `docs/superpowers/specs/2026-09-03-devloft-poc-design.md`; panels:
+`docs/superpowers/specs/2026-12-25-mino-panels-from-sections-design.md`.

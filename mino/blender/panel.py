@@ -1,6 +1,7 @@
 import bpy
 
 from .operator import MINO_OT_loft
+from .panels import MINO_OT_panels
 
 
 class MINO_PT_panel(bpy.types.Panel):
@@ -19,6 +20,12 @@ class MINO_PT_panel(bpy.types.Panel):
         col.separator()
         col.label(text="Select two or more curves (active = first),")
         col.label(text="or two edge chains in Edit Mode.")
+        col.separator()
+        col.operator(MINO_OT_panels.bl_idname, icon="MESH_GRID")
+        col.separator()
+        col.label(text="Select the sections of a body (ribs, frames):")
+        col.label(text="edge chains in Edit Mode, or curves.")
+        col.separator()
         col.label(text="Settings: Adjust Last Operation panel.")
         col.separator()
         col.label(text="View twist: Solid shading > Color > Attribute")

@@ -1,12 +1,13 @@
 import bpy
 
-from . import operator, panel, remedies
+from . import operator, panel, panels, remedies
 
-_classes = (operator.MINO_OT_loft, *remedies.classes, panel.MINO_PT_panel)
+_classes = (operator.MINO_OT_loft, panels.MINO_OT_panels, *remedies.classes, panel.MINO_PT_panel)
 
 
 def _menu(self, context):
     self.layout.operator(operator.MINO_OT_loft.bl_idname, icon="MOD_CURVE")
+    self.layout.operator(panels.MINO_OT_panels.bl_idname, icon="MESH_GRID")
 
 
 def register():

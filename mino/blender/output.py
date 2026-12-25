@@ -117,6 +117,24 @@ def create_dart_object(context, dart, name, twist_tolerance):
     return obj
 
 
+def create_panels_object(context, result, name):
+    """Joined panels with seams between them and a `panel` number on every face."""
+    import bpy
+
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(result.verts.tolist(), [], [list(map(int, f)) for f in result.faces])
+    me.update()
+    seams = {frozenset(map(int, e)) for e in result.seam_edges}
+    for e in me.edges:
+        e.use_seam = frozenset(e.vertices) in seams
+    attr = me.attributes.new("panel", "INT", "FACE")
+    attr.data.foreach_set("value", result.panel.astype(np.int32))
+    me.update()
+    obj = bpy.data.objects.new(name, me)
+    _link_and_select(context, obj)
+    return obj
+
+
 def create_curve_object(context, name, points):
     """POLY curve through `points` (world space, identity transform). Linked, not selected."""
     import bpy
